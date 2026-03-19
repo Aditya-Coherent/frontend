@@ -1,6 +1,4 @@
 import type {
-  ExtractionResponse,
-  GenerateResponse,
   HealthStatus,
   ResearchJobResponse,
   ComparisonReport,
@@ -21,73 +19,6 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 export async function checkHealth(): Promise<HealthStatus> {
   return request<HealthStatus>("/health");
-}
-
-export async function extractFiles(
-  pptxFile: File,
-  xlsxFile: File
-): Promise<ExtractionResponse> {
-  const form = new FormData();
-  form.append("pptx", pptxFile);
-  form.append("xlsx", xlsxFile);
-  return request<ExtractionResponse>("/extract/files", {
-    method: "POST",
-    body: form,
-  });
-}
-
-export async function extractJson(
-  jsonFile: File
-): Promise<ExtractionResponse> {
-  const form = new FormData();
-  form.append("file", jsonFile);
-  return request<ExtractionResponse>("/extract/json", {
-    method: "POST",
-    body: form,
-  });
-}
-
-export async function extractFromPaths(
-  pptxPath: string,
-  xlsxPath: string
-): Promise<ExtractionResponse> {
-  return request<ExtractionResponse>(
-    `/extract/paths?pptx_path=${encodeURIComponent(pptxPath)}&xlsx_path=${encodeURIComponent(xlsxPath)}`,
-    { method: "POST" }
-  );
-}
-
-export async function extractJsonFromPath(
-  jsonPath: string
-): Promise<ExtractionResponse> {
-  return request<ExtractionResponse>(
-    `/extract/json-path?json_path=${encodeURIComponent(jsonPath)}`,
-    { method: "POST" }
-  );
-}
-
-export async function startGeneration(
-  extractedData: Record<string, unknown>,
-  skipContent: boolean,
-  topicOverride: string
-): Promise<GenerateResponse> {
-  return request<GenerateResponse>("/generate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      extracted_data: extractedData,
-      skip_content: skipContent,
-      topic_override: topicOverride,
-    }),
-  });
-}
-
-export function getProgressUrl(jobId: string): string {
-  return `${API_BASE}/generate/${jobId}/progress`;
-}
-
-export function getDownloadUrl(jobId: string): string {
-  return `${API_BASE}/generate/${jobId}/download`;
 }
 
 // ─── Research Agent API ──────────────────────────────────────

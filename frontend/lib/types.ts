@@ -1,64 +1,8 @@
-// ─── Report Generator Types ──────────────────────────────────
-
-export interface SectionPlanSummary {
-  number: number;
-  type: string;
-  title: string;
-}
-
-export interface ExtractionSummary {
-  report_title: string;
-  subtitle: string;
-  section_count: number;
-  sheet_count: number;
-  sheets: string[];
-  plans: SectionPlanSummary[];
-}
-
-export interface ExtractionResponse {
-  extracted_data: Record<string, unknown>;
-  summary: ExtractionSummary;
-}
-
-export interface GenerateResponse {
-  job_id: string;
-}
-
 export interface HealthStatus {
   openai: boolean;
   searxng: boolean;
   tavily: boolean;
 }
-
-export interface ProgressMessage {
-  type: "status" | "info" | "progress" | "warning" | "done";
-  message: string;
-  timestamp: number;
-}
-
-export interface DoneEvent {
-  type: "done";
-  success: boolean;
-  file_size?: number;
-  error?: string;
-}
-
-export type SectionType =
-  | "overview"
-  | "key_insights"
-  | "segment"
-  | "region"
-  | "competitive"
-  | "appendix";
-
-export const SECTION_TYPE_COLORS: Record<string, string> = {
-  overview: "bg-purple text-white",
-  key_insights: "bg-orange-dark text-white",
-  segment: "bg-emerald-600 text-white",
-  region: "bg-amber-600 text-white",
-  competitive: "bg-coral text-white",
-  appendix: "bg-warm-gray text-white",
-};
 
 // ─── Research Agent Types ────────────────────────────────────
 
